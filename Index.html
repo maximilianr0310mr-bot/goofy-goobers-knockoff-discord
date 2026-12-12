@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goofy Goobers</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #101a30;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 2px solid #4269ff;
+}
+h1 { color: #6285ff; }
+.container {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.card {
+  background: #151f35;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px 0;
+}
+button {
+  background: #4269ff;
+  border: 0;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+input {
+  background: #080d19;
+  border: 1px solid #4269ff;
+  color: white;
+  padding: 13px;
+  border-radius: 8px;
+  width: 100%;
+  margin: 10px 0;
+}
+.room {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+footer {
+  text-align: center;
+  color: #8290aa;
+  padding: 30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💙 Goofy Goobers 🖤</h1>
+<p>Your place to hang out and be goofy.</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Welcome to Goofy Goobers!</h2>
+<p>Choose a nickname to get started.</p>
+<input id="nickname" placeholder="Your nickname">
+<button onclick="join()">Get started</button>
+<p id="welcome"></p>
+</div>
+
+<div class="card">
+<h2>🌎 Public Hangout Rooms</h2>
+
+<div class="room">
+<div>
+<h3>💬 General Chat</h3>
+<p>Talk about anything!</p>
+</div>
+<button onclick="enterRoom('General Chat')">Join</button>
+</div>
+
+<hr>
+
+<div class="room">
+<div>
+<h3>🎮 Gaming</h3>
+<p>Talk about games.</p>
+</div>
+<button onclick="enterRoom('Gaming')">Join</button>
+</div>
+
+<hr>
+
+<div class="room">
+<div>
+<h3>😂 Random</h3>
+<p>Maximum chaos.</p>
+</div>
+<button onclick="enterRoom('Random')">Join</button>
+</div>
+</div>
+
+<div class="card" id="chat">
+<h2>💬 Hangout</h2>
+<p>Select a room to get started.</p>
+</div>
+
+</div>
+
+<footer>
+Goofy Goobers © 2026
+<p>Be kind. Respect others. Report inappropriate behaviour.</p>
+</footer>
+
+<script>
+let user = "";
+
+function join() {
+  user = document.getElementById("nickname").value.trim();
+  if (!user) {
+    alert("Please enter a nickname!");
+    return;
+  }
+  document.getElementById("welcome").textContent =
+    "Welcome, " + user + "!";
+}
+
+function enterRoom(room) {
+  if (!user) {
+    alert("Choose a nickname first!");
+    return;
+  }
+  document.getElementById("chat").innerHTML =
+    "<h2>💬 " + room + "</h2>" +
+    "<p>Welcome, " + user + "!</p>" +
+    "<p>This is the hangout room preview.</p>";
+}
+</script>
+
+</body>
+</html>
